@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Diamondlight Excellent School | Montessori & Secondary</title>
+    <!-- Font Awesome 6 for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+            background-color: #fdfaf5;
+            color: #2e3b2c;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header & navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.92);
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: #f6c244;
+            color: #1e3b2f;
+            width: 46px;
+            height: 46px;
+            border-radius: 50% 30% 50% 30%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 8px 14px rgba(246, 194, 68, 0.3);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.3px;
+            color: #1f3b2c;
+        }
+        .logo-text span {
+            color: #b68b2c;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3e2b;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #b68b2c;
+            border-bottom-color: #f6c244;
+        }
+
+        .phone-btn {
+            background: #1f3b2c;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            border-bottom: none !important;
+        }
+
+        .phone-btn:hover {
+            background: #b68b2c;
+            color: #1e2b1a !important;
+        }
+
+        /* hero section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 50px 0 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 450px;
+        }
+
+        .hero-content .badge {
+            background: #f6e9ce;
+            color: #8b6f2c;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #1f3b2c;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 i {
+            color: #f6c244;
+            margin-right: 5px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #3e4f38;
+            margin-bottom: 28px;
+            max-width: 550px;
+        }
+
+        .address-highlight {
+            background: #ffffff;
+            border-left: 6px solid #f6c244;
+            padding: 14px 20px;
+            border-radius: 12px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .address-highlight i {
+            font-size: 1.8rem;
+            color: #b68b2c;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #f6c244;
+            color: #1e3b2f;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            border: none;
+            box-shadow: 0 8px 18px rgba(246,194,68,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #e5b03a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1f3b2c;
+            color: #1f3b2c;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #1f3b2c;
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1 1 450px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 50px 20px 50px 20px;
+            box-shadow: 30px 30px 0 #f6e9ce;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+            background: #d9e2d0;
+        }
+
+        /* programs section */
+        .programs {
+            padding: 70px 0;
+            background: #f9f6ef;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #1f3b2c;
+        }
+
+        .section-title p {
+            color: #5a6b4a;
+            font-size: 1.2rem;
+        }
+
+        .card-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 22px;
+            flex: 1 1 280px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.04);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.08);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            background: #cfdfc4;
+        }
+
+        .program-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f3b2c;
+        }
+
+        .program-card .icon {
+            font-size: 2.4rem;
+            color: #b68b2c;
+            margin-bottom: 12px;
+        }
+
+        /* about / values */
+        .about {
+            padding: 70px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img {
+            flex: 1 1 300px;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 40px 10px 40px 10px;
+            background: #e2dccd;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+
+        .about-text {
+            flex: 1 1 400px;
+        }
+
+        .about-text h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        /* contact / footer */
+        .contact {
+            background: #1f3b2c;
+            color: #fcf9f2;
+            padding: 60px 0 30px;
+            border-radius: 60px 60px 0 0;
+            margin-top: 30px;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            justify-content: space-between;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2rem;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #f6c244;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 45px;
+            border-top: 1px solid #4b5d42;
+            padding-top: 25px;
+            color: #cfdac6;
+        }
+
+        @media (max-width: 750px) {
+            .nav-links {
+                gap: 15px;
+                margin-top: 10px;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-bar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="logo-text">
+                    Diamondlight <span>Excellent</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#programs">Programs</a>
+                <a href="https://edstream.com.ng/accounts/login/">E-Portal</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="phone-btn"><i class="fas fa-phone-alt"></i> Call Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge"><i class="fas fa-star"></i> Montessori & Secondary</span>
+                <h1>Nurturing <i class="fas fa-seedling"></i> Bright Futures in Sango Ota</h1>
+                <p>Where Montessori foundation meets excellent secondary education. Discover a holistic learning environment for your child.</p>
+                <div class="address-highlight">
+                    <i class="fas fa-map-pin"></i>
+                    <div><strong>Dadasala Obasango, Sango Ota, Ogun State</strong></div>
+                </div>
+                <div class="cta-group">
+                    <a href="tel:+2348132801244" class="btn-primary"><i class="fas fa-phone-alt"></i> +234 813 280 1244</a>
+                    <a href="#programs" class="btn-outline"><i class="fas fa-book-open"></i> Our Programs</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Suitable image: diverse children learning with montessori materials -->
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Children engaged in Montessori learning activities" 
+                     loading="lazy">
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs" class="programs">
+            <div class="section-title">
+                <h2>Our Academic Programs</h2>
+                <p>Montessori early years & comprehensive secondary curriculum</p>
+            </div>
+            <div class="card-grid">
+                <div class="program-card">
+                    <img src="https://images.unsplash.com/photo-1596464716127-f2b3e23b2b4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Montessori preschool classroom with wooden materials" 
+                         loading="lazy">
+                    <div class="icon"><i class="fas fa-child"></i></div>
+                    <h3>Montessori Early Years</h3>
+                    <p>Ages 2.5 – 6 years. Hands-on learning, practical life skills, sensorial development, and nurturing independence.</p>
+                </div>
+                <div class="program-card">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Secondary school students in science class" 
+                         loading="lazy">
+                    <div class="icon"><i class="fas fa-flask"></i></div>
+                    <h3>Junior Secondary</h3>
+                    <p>JSS 1 – 3. Balanced curriculum with STEM, languages, arts, and character education for young adolescents.</p>
+                </div>
+                <div class="program-card">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110a74f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Senior students collaborating in library" 
+                         loading="lazy">
+                    <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Senior Secondary</h3>
+                    <p>SS 1 – 3. WAEC & NECO preparation, advanced subjects, leadership training, and career guidance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Montessori philosophy -->
+        <section id="about" class="about">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Montessori classroom with child using beads" 
+                     loading="lazy">
+            </div>
+            <div class="about-text">
+                <h2><i class="fas fa-heart" style="color:#b68b2c;"></i> The Diamondlight Difference</h2>
+                <p style="font-size:1.2rem; margin-bottom:18px;">Located in the heart of <strong>Dadasala Obasango, Sango Ota</strong>, we blend the Montessori philosophy with a robust Nigerian secondary curriculum.</p>
+                <p style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color:#f6c244;"></i> <strong>Child-centered approach</strong> – every learner is valued.</p>
+                <p style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color:#f6c244;"></i> <strong>Experienced educators</strong> dedicated to moral and academic excellence.</p>
+                <p style="margin-bottom: 15px;"><i class="fas fa-check-circle" style="color:#f6c244;"></i> <strong>Safe & stimulating environment</strong> with modern learning resources.</p>
+                <a href="tel:+2348132801244" style="color:#1f3b2c; font-weight:700; text-decoration:underline;"><i class="fas fa-phone"></i> Speak with us today</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div><strong>Visit Us</strong><br>Dadasala Obasango,<br>Sango Ota, Ogun State</div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div><strong>Call/WhatsApp</strong><br><a href="tel:+2348132801244" style="color:#f6c244; text-decoration:none;">+234 813 280 1244</a></div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div><strong>Email</strong><br>info@diamondlightschool.edu.ng</div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div><strong>School Hours</strong><br>Mon - Fri: 7:30am – 4:00pm</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Diamondlight Excellent School. Montessori & Secondary Education. Shaping leaders with excellence.</p>
+                <p style="margin-top:8px;"><i class="fas fa-gem"></i> Dadasala Obasango, Sango Ota – where light meets learning.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
